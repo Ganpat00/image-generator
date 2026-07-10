@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered image generator and QR code converter. Create stunning images from text prompts and convert any image to a scannable QR code.">
+    <title>PixelForge — AI Image Generator & QR Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+                    <path d="M8 16L14 10L20 16L14 22Z" fill="white" opacity="0.9"/>
+                    <path d="M14 16L20 10L26 16L20 22Z" fill="white" opacity="0.6"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#7c3aed"/>
+                            <stop offset="1" stop-color="#db2777"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>PixelForge</span>
+            </a>
+            <div class="nav-links">
+                <a href="#generator" class="nav-link active" data-section="generator">Image Generator</a>
+                <a href="#qr-converter" class="nav-link" data-section="qr-converter">QR Converter</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Powered by AI</span>
+            </div>
+            <h1 class="hero-title">
+                Create Stunning Images<br>
+                <span class="gradient-text">with AI Magic</span>
+            </h1>
+            <p class="hero-subtitle">
+                Generate beautiful images from text descriptions and convert any image into a scannable QR code — all in one place.
+            </p>
+            <div class="hero-cta">
+                <a href="#generator" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    Start Creating
+                </a>
+                <a href="#qr-converter" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    QR Converter
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <img src="https://picsum.photos/seed/art1/300/200" alt="Generated art sample" loading="lazy">
+            </div>
+            <div class="floating-card card-2">
+                <img src="https://picsum.photos/seed/art2/300/200" alt="Generated art sample" loading="lazy">
+            </div>
+            <div class="floating-card card-3">
+                <img src="https://picsum.photos/seed/art3/300/200" alt="Generated art sample" loading="lazy">
+            </div>
+        </div>
+    </header>
+
+    <!-- Image Generator Section -->
+    <section class="section" id="generator">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">✨ Image Generator</span>
+                <h2 class="section-title">Describe Your Vision</h2>
+                <p class="section-subtitle">Type a description and let AI create stunning visuals for you. Choose a style, set your dimensions, and generate.</p>
+            </div>
+
+            <div class="generator-layout">
+                <!-- Controls Panel -->
+                <div class="controls-panel glass-card">
+                    <div class="control-group">
+                        <label class="control-label" for="prompt-input">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            Your Prompt
+                        </label>
+                        <textarea id="prompt-input" class="input-field textarea" placeholder="A mystical forest with glowing mushrooms and fireflies at twilight..." rows="4"></textarea>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            Style
+                        </label>
+                        <div class="style-grid" id="style-grid">
+                            <button class="style-btn active" data-style="realistic">
+                                <span class="style-icon">📷</span>
+                                <span>Realistic</span>
+                            </button>
+                            <button class="style-btn" data-style="anime">
+                                <span class="style-icon">🎨</span>
+                                <span>Anime</span>
+                            </button>
+                            <button class="style-btn" data-style="3d">
+                                <span class="style-icon">🎲</span>
+                                <span>3D Render</span>
+                            </button>
+                            <button class="style-btn" data-style="painting">
+                                <span class="style-icon">🖌️</span>
+                                <span>Painting</span>
+                            </button>
+                            <button class="style-btn" data-style="cyberpunk">
+                                <span class="style-icon">🌆</span>
+                                <span>Cyberpunk</span>
+                            </button>
+                            <button class="style-btn" data-style="fantasy">
+                                <span class="style-icon">🏰</span>
+                                <span>Fantasy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label class="control-label" for="width-input">Width</label>
+                            <div class="number-input-wrap">
+                                <button class="num-btn num-dec" data-target="width-input">−</button>
+                                <input type="number" id="width-input" class="input-field number-input" value="512" min="256" max="1024" step="64">
+                                <button class="num-btn num-inc" data-target="width-input">+</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="height-input">Height</label>
+                            <div class="number-input-wrap">
+                                <button class="num-btn num-dec" data-target="height-input">−</button>
+                                <input type="number" id="height-input" class="input-field number-input" value="512" min="256" max="1024" step="64">
+                                <button class="num-btn num-inc" data-target="height-input">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="count-slider">
+                            Number of Images: <span id="count-value" class="count-badge">4</span>
+                        </label>
+                        <input type="range" id="count-slider" class="range-slider" min="1" max="8" value="4">
+                    </div>
+
+                    <button class="btn btn-primary btn-generate" id="generate-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                        <span>Generate Images</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel">
+                    <div class="results-header">
+                        <h3>Generated Images</h3>
+                        <div class="results-actions" id="results-actions" style="display: none;">
+                            <button class="icon-btn" id="download-all-btn" title="Download all">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            </button>
+                            <button class="icon-btn" id="clear-results-btn" title="Clear all">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="results-grid" id="results-grid">
+                        <div class="empty-state" id="empty-state">
+                            <div class="empty-icon">
+                                <svg viewBox="0 0 80 80" fill="none">
+                                    <rect x="8" y="8" width="64" height="64" rx="16" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" opacity="0.3"/>
+                                    <circle cx="28" cy="28" r="6" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+                                    <path d="M8 56l16-20 12 14 8-10 28 16" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <p>Your generated images will appear here</p>
+                            <span>Enter a prompt and click Generate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QR Code Converter Section -->
+    <section class="section section-alt" id="qr-converter">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">📱 QR Converter</span>
+                <h2 class="section-title">Image to QR Code</h2>
+                <p class="section-subtitle">Upload any image or paste a URL to generate a scannable QR code that links to your image.</p>
+            </div>
+
+            <div class="qr-layout">
+                <!-- QR Input Panel -->
+                <div class="qr-input-panel glass-card">
+                    <div class="qr-tabs" id="qr-tabs">
+                        <button class="qr-tab active" data-tab="url">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                            URL
+                        </button>
+                        <button class="qr-tab" data-tab="upload">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            Upload
+                        </button>
+                        <button class="qr-tab" data-tab="text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                            Text
+                        </button>
+                    </div>
+
+                    <!-- URL Tab -->
+                    <div class="qr-tab-content active" id="tab-url">
+                        <div class="control-group">
+                            <label class="control-label" for="qr-url-input">Image URL</label>
+                            <input type="url" id="qr-url-input" class="input-field" placeholder="https://example.com/image.jpg">
+                        </div>
+                    </div>
+
+                    <!-- Upload Tab -->
+                    <div class="qr-tab-content" id="tab-upload">
+                        <div class="upload-zone" id="upload-zone">
+                            <input type="file" id="file-input" accept="image/*" hidden>
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="6" y="6" width="36" height="36" rx="8" stroke-dasharray="6 4"/>
+                                    <path d="M24 16v16M16 24h16"/>
+                                </svg>
+                            </div>
+                            <p>Drag & drop your image here</p>
+                            <span>or click to browse files</span>
+                            <div class="upload-preview" id="upload-preview" style="display:none;">
+                                <img id="preview-img" alt="Upload preview">
+                                <button class="remove-preview" id="remove-preview">✕</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Tab -->
+                    <div class="qr-tab-content" id="tab-text">
+                        <div class="control-group">
+                            <label class="control-label" for="qr-text-input">Text / URL</label>
+                            <textarea id="qr-text-input" class="input-field textarea" placeholder="Enter any text or URL to encode..." rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- QR Customization -->
+                    <div class="qr-customization">
+                        <h4 class="custom-title">Customize QR Code</h4>
+                        <div class="color-row">
+                            <div class="control-group">
+                                <label class="control-label" for="qr-fg-color">Foreground</label>
+                                <div class="color-picker-wrap">
+                                    <input type="color" id="qr-fg-color" value="#000000" class="color-picker">
+                                    <span class="color-value" id="fg-color-value">#000000</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label class="control-label" for="qr-bg-color">Background</label>
+                                <div class="color-picker-wrap">
+                                    <input type="color" id="qr-bg-color" value="#FFFFFF" class="color-picker">
+                                    <span class="color-value" id="bg-color-value">#FFFFFF</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="qr-size-slider">
+                                Size: <span id="qr-size-value" class="count-badge">256px</span>
+                            </label>
+                            <input type="range" id="qr-size-slider" class="range-slider" min="128" max="512" value="256" step="32">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-generate" id="generate-qr-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3M20 17v3"/>
+                        </svg>
+                        <span>Generate QR Code</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+
+                <!-- QR Output Panel -->
+                <div class="qr-output-panel glass-card">
+                    <div class="qr-display" id="qr-display">
+                        <div class="empty-state" id="qr-empty-state">
+                            <div class="empty-icon">
+                                <svg viewBox="0 0 80 80" fill="none">
+                                    <rect x="10" y="10" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <rect x="46" y="10" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <rect x="10" y="46" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <rect x="46" y="46" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <rect x="62" y="46" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <rect x="46" y="62" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <p>Your QR code will appear here</p>
+                            <span>Enter data and click Generate</span>
+                        </div>
+                        <div class="qr-result" id="qr-result" style="display: none;">
+                            <div class="qr-canvas-wrap">
+                                <canvas id="qr-canvas"></canvas>
+                            </div>
+                            <div class="qr-actions">
+                                <button class="btn btn-secondary" id="download-qr-png">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                    Download PNG
+                                </button>
+                                <button class="btn btn-secondary" id="download-qr-svg">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+                                    Download SVG
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-grad2)"/>
+                    <path d="M8 16L14 10L20 16L14 22Z" fill="white" opacity="0.9"/>
+                    <path d="M14 16L20 10L26 16L20 22Z" fill="white" opacity="0.6"/>
+                    <defs>
+                        <linearGradient id="logo-grad2" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#7c3aed"/>
+                            <stop offset="1" stop-color="#db2777"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>PixelForge</span>
+            </div>
+            <p class="footer-text">Built with ❤️ | AI Image Generator & QR Converter</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" alt="Full size preview">
+        </div>
+        <div class="lightbox-actions">
+            <button class="btn btn-secondary" id="lightbox-download">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Download
+            </button>
+            <button class="btn btn-secondary" id="lightbox-qr">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Convert to QR
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
